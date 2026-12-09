@@ -8,6 +8,9 @@ import json
 import os
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Cm, Pt
 
 import docx_kit as kit
@@ -20,6 +23,38 @@ LAB = os.path.join(BASE, "bigdata-lab5")
 OUT = os.path.join(LAB, "out")
 FIG = os.path.join(LAB, "docs", "figures")
 DOCX_NAME = "实验五报告.docx"
+REPO_URL = "https://github.com/YuuAnnooo/sdu-bigdata-labs"
+
+
+def add_hyperlink(paragraph, url, text, size=12):
+    """在段落末尾插入可点击的外链（Word 中显示为蓝色下划线）。"""
+    r_id = paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+
+    run = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    rFonts = OxmlElement("w:rFonts")
+    for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rFonts.set(qn(attr), kit.BODY_FONT)
+    rPr.append(rFonts)
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "0563C1")
+    rPr.append(color)
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), str(int(size * 2)))
+    rPr.append(sz)
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    rPr.append(underline)
+    run.append(rPr)
+
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set(qn("xml:space"), "preserve")
+    run.append(t)
+    hyperlink.append(run)
+    paragraph._p.append(hyperlink)
 
 
 def load_metrics():
@@ -249,10 +284,13 @@ $ hdfs dfs -ls -h /user/yuan/lab5/input
     pic(c, "ui_overview.png", 13.5, "图 4  数据分析大屏（概览与评分/类型/热门/活跃度）")
     pic(c, "ui_recommend_crop.png", 12.0, "图 5  个性化推荐查询页（用户 1 的历史记录与 Top-10）")
 
-    put(c, "全部代码、数据、脚本、输出和图表已上传到 GitHub 公开仓库："
-           "`https://github.com/YuuAnnooo/sdu-bigdata-labs`（Public，本实验位于 "
-           "`bigdata-lab5/`）。一键复现：`pip install -r requirements.txt`，"
-           "然后 `bash scripts/run_hdfs.sh` 运行计算、`bash scripts/run_ui.sh` 启动界面。")
+    put(c, "全部代码、数据、脚本、输出和图表已上传到 GitHub 公开仓库"
+           "（Public，本实验位于 `bigdata-lab5/`）：")
+    link_p = c.add_paragraph()
+    kit.fmt_para(link_p, indent=False)
+    add_hyperlink(link_p, REPO_URL, REPO_URL)
+    put(c, "一键复现：`pip install -r requirements.txt`，然后 `bash scripts/run_hdfs.sh` "
+           "运行计算、`bash scripts/run_ui.sh` 启动界面。")
 
     # ---- 行 7：结论
     c = table.cell(7, 0).merge(table.cell(7, 2))

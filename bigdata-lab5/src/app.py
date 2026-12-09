@@ -111,6 +111,7 @@ def main():
         st.caption(f"流水线总耗时 {d['metrics']['runtime_seconds']} s（Spark local[4]）")
         st.divider()
         st.caption("实验环境：Ubuntu 24.04 (WSL2) + Hadoop 3.3.6 HDFS + Spark 3.5.3")
+        st.markdown("[GitHub 仓库](https://github.com/YuuAnnooo/sdu-bigdata-labs)")
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("总评分数", f"{summary['total_ratings']:,}")

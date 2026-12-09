@@ -5,6 +5,8 @@
 系统以 **Hadoop HDFS + Apache Spark (PySpark/MLlib)** 为平台，对 MovieLens 格式的电影评分数据完成
 离线统计分析、ALS 协同过滤训练与改进型混合重排，并通过 **Streamlit** 提供图形化交互界面。
 
+> GitHub 仓库：<https://github.com/YuuAnnooo/sdu-bigdata-labs>（本实验位于 `bigdata-lab5/`）
+
 ## 目录
 
 | 路径 | 说明 |
