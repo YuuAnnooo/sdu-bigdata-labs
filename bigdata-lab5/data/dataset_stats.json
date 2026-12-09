@@ -1,0 +1,10 @@
+{
+  "movies": 9742,
+  "users": 610,
+  "ratings": 100836,
+  "avg_ratings_per_user": 165.3,
+  "avg_rating": 3.5016,
+  "min_timestamp": 828124615,
+  "max_timestamp": 1537799250,
+  "source": "MovieLens ml-latest-small (GroupLens)"
+}

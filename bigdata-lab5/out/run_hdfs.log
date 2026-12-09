@@ -1,0 +1,118 @@
+[1/4] HDFS 已在运行
+[2/4] 上传数据到 /user/yuan/lab5/input ...
+[3/4] spark-submit ...
+your 131072x1 screen size is bogus. expect trouble
+26/12/09 11:58:37 WARN Utils: Your hostname, YuAn resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/09 11:58:37 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/09 11:58:38 INFO SparkContext: Running Spark version 3.5.3
+26/12/09 11:58:38 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/09 11:58:38 INFO SparkContext: Java version 1.8.0_514
+26/12/09 11:58:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/09 11:58:39 INFO ResourceUtils: ==============================================================
+26/12/09 11:58:39 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/09 11:58:39 INFO ResourceUtils: ==============================================================
+26/12/09 11:58:39 INFO SparkContext: Submitted application: MovieAnalyticsHybridALS
+26/12/09 11:58:39 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/09 11:58:39 INFO ResourceProfile: Limiting resource is cpu
+26/12/09 11:58:39 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/09 11:58:39 INFO SecurityManager: Changing view acls to: yuan
+26/12/09 11:58:39 INFO SecurityManager: Changing modify acls to: yuan
+26/12/09 11:58:39 INFO SecurityManager: Changing view acls groups to: 
+26/12/09 11:58:39 INFO SecurityManager: Changing modify acls groups to: 
+26/12/09 11:58:39 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: yuan; groups with view permissions: EMPTY; users with modify permissions: yuan; groups with modify permissions: EMPTY
+26/12/09 11:58:39 INFO Utils: Successfully started service 'sparkDriver' on port 44434.
+26/12/09 11:58:39 INFO SparkEnv: Registering MapOutputTracker
+26/12/09 11:58:39 INFO SparkEnv: Registering BlockManagerMaster
+26/12/09 11:58:39 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/09 11:58:39 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/09 11:58:39 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/09 11:58:39 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4b6b128c-9e43-4ed3-bb0b-1c75703b0856
+26/12/09 11:58:39 INFO MemoryStore: MemoryStore started with capacity 1458.6 MiB
+26/12/09 11:58:39 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/09 11:58:39 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/09 11:58:40 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/09 11:58:40 INFO Executor: Starting executor ID driver on host 10.255.255.254
+26/12/09 11:58:40 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/09 11:58:40 INFO Executor: Java version 1.8.0_514
+26/12/09 11:58:40 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/09 11:58:40 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3d27dc6b for default.
+26/12/09 11:58:40 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44548.
+26/12/09 11:58:40 INFO NettyBlockTransferService: Server created on 10.255.255.254:44548
+26/12/09 11:58:40 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/09 11:58:40 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.255.255.254, 44548, None)
+26/12/09 11:58:40 INFO BlockManagerMasterEndpoint: Registering block manager 10.255.255.254:44548 with 1458.6 MiB RAM, BlockManagerId(driver, 10.255.255.254, 44548, None)
+26/12/09 11:58:40 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.255.255.254, 44548, None)
+26/12/09 11:58:40 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.255.255.254, 44548, None)
+26/12/09 11:59:05 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+=== Spark pipeline finished in 41.6s ===
+{
+  "dataset": {
+    "raw_rating_rows": 100836,
+    "clean_rating_rows": 100836,
+    "dropped_rows": 0,
+    "movies": 9742,
+    "users": 610,
+    "avg_rating": 3.5016,
+    "min_timestamp": 828124615,
+    "max_timestamp": 1537799250,
+    "avg_ratings_per_user": 165.3,
+    "total_ratings": 100836,
+    "total_users": 610,
+    "rated_movies": 9724,
+    "months": 267,
+    "split_rows": {
+      "train": 70898,
+      "validation": 9988,
+      "test": 19950
+    }
+  },
+  "evaluation": {
+    "most_popular": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0657,
+      "recall_at_10": 0.0779,
+      "ndcg_at_10": 0.0883,
+      "novelty": 8.5629,
+      "coverage": 0.001,
+      "avg_popularity_pct": 0.9995
+    },
+    "baseline_als": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0252,
+      "recall_at_10": 0.018,
+      "ndcg_at_10": 0.0282,
+      "novelty": 12.3147,
+      "coverage": 0.085,
+      "avg_popularity_pct": 0.8271
+    },
+    "hybrid_als": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0936,
+      "recall_at_10": 0.0673,
+      "ndcg_at_10": 0.1305,
+      "novelty": 9.9696,
+      "coverage": 0.0588,
+      "avg_popularity_pct": 0.9739
+    },
+    "als_rmse": 0.8838,
+    "als_mae": 0.6801
+  },
+  "improvement": {
+    "precision_delta": 0.0684,
+    "ndcg_delta": 0.1023,
+    "novelty_delta": -2.3451,
+    "coverage_delta": -0.0262
+  },
+  "hyperparameters": {
+    "als_rank": 20,
+    "als_maxIter": 12,
+    "als_regParam": 0.08,
+    "als_weight": 1.0,
+    "popularity_weight": 6.0,
+    "genre_weight": 1.0,
+    "relevant_threshold": 4.0,
+    "candidate_k": 100,
+    "keep_k": 30
+  }
+}
+[4/4] 结果已写入 out/，启动界面：bash scripts/run_ui.sh

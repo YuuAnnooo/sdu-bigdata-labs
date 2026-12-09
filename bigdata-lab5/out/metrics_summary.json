@@ -1,0 +1,148 @@
+{
+  "dataset_summary": {
+    "raw_rating_rows": 100836,
+    "clean_rating_rows": 100836,
+    "dropped_rows": 0,
+    "movies": 9742,
+    "users": 610,
+    "avg_rating": 3.5016,
+    "min_timestamp": 828124615,
+    "max_timestamp": 1537799250,
+    "avg_ratings_per_user": 165.3,
+    "total_ratings": 100836,
+    "total_users": 610,
+    "rated_movies": 9724,
+    "months": 267,
+    "split_rows": {
+      "train": 70898,
+      "validation": 9988,
+      "test": 19950
+    }
+  },
+  "evaluation": {
+    "most_popular": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0657,
+      "recall_at_10": 0.0779,
+      "ndcg_at_10": 0.0883,
+      "novelty": 8.5629,
+      "coverage": 0.001,
+      "avg_popularity_pct": 0.9995
+    },
+    "baseline_als": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0252,
+      "recall_at_10": 0.018,
+      "ndcg_at_10": 0.0282,
+      "novelty": 12.3147,
+      "coverage": 0.085,
+      "avg_popularity_pct": 0.8271
+    },
+    "hybrid_als": {
+      "users_evaluated": 595,
+      "precision_at_10": 0.0936,
+      "recall_at_10": 0.0673,
+      "ndcg_at_10": 0.1305,
+      "novelty": 9.9696,
+      "coverage": 0.0588,
+      "avg_popularity_pct": 0.9739
+    },
+    "als_rmse": 0.8838,
+    "als_mae": 0.6801
+  },
+  "improvement": {
+    "precision_delta": 0.0684,
+    "ndcg_delta": 0.1023,
+    "novelty_delta": -2.3451,
+    "coverage_delta": -0.0262
+  },
+  "hyperparameters": {
+    "als_rank": 20,
+    "als_maxIter": 12,
+    "als_regParam": 0.08,
+    "als_weight": 1.0,
+    "popularity_weight": 6.0,
+    "genre_weight": 1.0,
+    "relevant_threshold": 4.0,
+    "candidate_k": 100,
+    "keep_k": 30
+  },
+  "validation_tuning": {
+    "best": {
+      "w_als": 1.0,
+      "w_pop": 6.0,
+      "w_genre": 1.0,
+      "users_evaluated": 556,
+      "precision_at_10": 0.0419,
+      "recall_at_10": 0.0564,
+      "ndcg_at_10": 0.069,
+      "novelty": 9.9543,
+      "coverage": 0.0549,
+      "avg_popularity_pct": 0.9738
+    },
+    "top5": [
+      {
+        "w_als": 1.0,
+        "w_pop": 6.0,
+        "w_genre": 1.0,
+        "users_evaluated": 556,
+        "precision_at_10": 0.0419,
+        "recall_at_10": 0.0564,
+        "ndcg_at_10": 0.069,
+        "novelty": 9.9543,
+        "coverage": 0.0549,
+        "avg_popularity_pct": 0.9738
+      },
+      {
+        "w_als": 1.0,
+        "w_pop": 6.0,
+        "w_genre": 0.0,
+        "users_evaluated": 556,
+        "precision_at_10": 0.041,
+        "recall_at_10": 0.0575,
+        "ndcg_at_10": 0.069,
+        "novelty": 9.9402,
+        "coverage": 0.0536,
+        "avg_popularity_pct": 0.9746
+      },
+      {
+        "w_als": 1.0,
+        "w_pop": 5.0,
+        "w_genre": 1.0,
+        "users_evaluated": 556,
+        "precision_at_10": 0.0414,
+        "recall_at_10": 0.0561,
+        "ndcg_at_10": 0.0686,
+        "novelty": 9.9813,
+        "coverage": 0.0563,
+        "avg_popularity_pct": 0.9722
+      },
+      {
+        "w_als": 1.0,
+        "w_pop": 6.0,
+        "w_genre": 2.0,
+        "users_evaluated": 556,
+        "precision_at_10": 0.0414,
+        "recall_at_10": 0.0558,
+        "ndcg_at_10": 0.0683,
+        "novelty": 9.9919,
+        "coverage": 0.0571,
+        "avg_popularity_pct": 0.9718
+      },
+      {
+        "w_als": 1.0,
+        "w_pop": 5.0,
+        "w_genre": 0.0,
+        "users_evaluated": 556,
+        "precision_at_10": 0.041,
+        "recall_at_10": 0.0573,
+        "ndcg_at_10": 0.0681,
+        "novelty": 9.9609,
+        "coverage": 0.0549,
+        "avg_popularity_pct": 0.9733
+      }
+    ],
+    "grid_size": 25
+  },
+  "runtime_seconds": 41.61
+}

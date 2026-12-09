@@ -1,0 +1,4 @@
+model,users_evaluated,precision_at_10,recall_at_10,ndcg_at_10,novelty,coverage,avg_popularity_pct
+MostPopular,595,0.0657,0.0779,0.0883,8.5629,0.001,0.9995
+ALS,595,0.0252,0.018,0.0282,12.3147,0.085,0.8271
+Hybrid ALS,595,0.0936,0.0673,0.1305,9.9696,0.0588,0.9739

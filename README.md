@@ -1,6 +1,6 @@
 # 大数据管理与分析 · 课程实验
 
-山东大学计算机科学与技术学院《大数据管理与分析》课程四次实验的代码与实验说明。
+山东大学计算机科学与技术学院《大数据管理与分析》课程五次实验的代码与实验说明。
 运行环境：Linux（Ubuntu 20.04 / 24.04）+ JDK 1.8 + Hadoop 3.3.x（部分实验含 Spark / HBase）。
 
 ## 目录
@@ -11,6 +11,7 @@
 | `bigdata-lab2/` | 实验二 文档倒排索引 | 两个 MapReduce 作业构建倒排索引、停词表、10 篇英文语料 |
 | `bigdata-lab3/` | 实验三 PageRank | MapReduce / Spark 两种实现、HBase 存储与 top-10 输出 |
 | `bigdata-lab4/` | 实验四 并行化数据挖掘 | Apriori 频繁项集 / 关联规则、单机 Python 与 PySpark、逐字节一致性验证、弱扩展加速比 |
+| `bigdata-lab5/` | 实验五 数据分析系统 | MovieLens + Spark SQL 多维分析、ALS 协同过滤、流行度校准/类型偏好混合重排、Streamlit 可视化 |
 
 实验报告（docx / pdf）按课程要求单独提交，不纳入本仓库；仓库中只保留代码、数据与运行输出。
 
