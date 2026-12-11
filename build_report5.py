@@ -92,7 +92,7 @@ def build():
     pop, base, hyb = ev["most_popular"], ev["baseline_als"], ev["hybrid_als"]
 
     doc = new_report_doc()
-    add_title(doc)
+    add_title(doc, "人工智能学院  大数据管理与分析  课程实验报告")
     table = new_report_table(doc)
 
     # ---- 行 0：题目 / 学号
@@ -101,7 +101,7 @@ def build():
     put(table.cell(0, 2), "学号：202400390047", indent=False)
 
     # ---- 行 1：日期 / 班级 / 姓名
-    put(table.cell(1, 0), "日期：2026.12.09", indent=False)
+    put(table.cell(1, 0), "日期：2026.12.11", indent=False)
     put(table.cell(1, 1), "班级：1", indent=False)
     put(table.cell(1, 2), "姓名：平祥可", indent=False)
 

@@ -1,6 +1,6 @@
 # 大数据管理与分析 · 课程实验
 
-山东大学计算机科学与技术学院《大数据管理与分析》课程五次实验的代码与实验说明。
+山东大学人工智能学院《大数据管理与分析》课程五次实验的代码与实验说明。
 运行环境：Linux（Ubuntu 20.04 / 24.04）+ JDK 1.8 + Hadoop 3.3.x（部分实验含 Spark / HBase）。
 
 > 代码仓库：<https://github.com/YuuAnnooo/sdu-bigdata-labs>
